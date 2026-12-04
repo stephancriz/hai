@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Anniversary ❤️</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <script>
+        document.documentElement.classList.add('js', 'intro-lock');
+        /* failsafe: if script.js never starts, don't leave the visitor stuck behind the intro */
+        setTimeout(function () {
+            if (window.__introReady) return;
+            var i = document.getElementById('intro');
+            if (i) i.remove();
+            document.documentElement.classList.remove('intro-lock');
+            if (document.body) document.body.classList.add('opened');
+        }, 8000);
+    </script>
+</head>
+<body>
+
+    <!-- OPENING INTRO: roses rise, invitation appears, button opens the site -->
+    <div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+            <defs>
+                <!-- rough, bleeding edges = watercolor -->
+                <filter id="wc1" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="3" seed="4" result="n"/>
+                    <feDisplacementMap in="SourceGraphic" in2="n" scale="12" xChannelSelector="R" yChannelSelector="G" result="d"/>
+                    <feGaussianBlur in="d" stdDeviation="0.7"/>
+                </filter>
+                <filter id="wc2" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.034" numOctaves="3" seed="11" result="n"/>
+                    <feDisplacementMap in="SourceGraphic" in2="n" scale="14" xChannelSelector="G" yChannelSelector="R" result="d"/>
+                    <feGaussianBlur in="d" stdDeviation="0.8"/>
+                </filter>
+            </defs>
+        </svg>
+
+        <div class="intro-bg"></div>
+        <div class="intro-flowers" id="introFlowers" aria-hidden="true"></div>
+
+        <div class="intro-stage">
+            <div class="intro-card" id="introCard">
+                <div class="intro-seal" aria-hidden="true">♡</div>
+
+                <p class="rise kicker" style="--i:0">YOU ARE INVITED</p>
+                <h2 class="rise" id="introTitle" style="--i:1">Our Love Story</h2>
+                <p class="rise lead" style="--i:2">
+                    A little place I made with all my heart,<br>
+                    to celebrate every moment of us.
+                </p>
+                <div class="rise orn" style="--i:3" aria-hidden="true"><i></i><span>♡</span><i></i></div>
+                <p class="rise since" style="--i:4">SINCE DECEMBER 05, 2022</p>
+                <button type="button" class="rise intro-btn" id="introOpen" style="--i:5">OPEN THE WEBSITE ♡</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SVG DEFINITIONS (puffy hearts + roses) -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <defs>
+            <radialGradient id="gHeart" cx="35%" cy="28%" r="80%">
+                <stop offset="0%" stop-color="#ff9fb0"/>
+                <stop offset="55%" stop-color="#ee4d6c"/>
+                <stop offset="100%" stop-color="#c91f48"/>
+            </radialGradient>
+            <radialGradient id="gPetal" cx="50%" cy="35%" r="75%">
+                <stop offset="0%" stop-color="#fff3f4"/>
+                <stop offset="70%" stop-color="#f9c6ce"/>
+                <stop offset="100%" stop-color="#ee9aa9"/>
+            </radialGradient>
+            <radialGradient id="gCore" cx="50%" cy="50%" r="60%">
+                <stop offset="0%" stop-color="#f7a9b6"/>
+                <stop offset="100%" stop-color="#fbd3d9"/>
+            </radialGradient>
+
+            <symbol id="heart" viewBox="0 0 100 90">
+                <path d="M50 86C20 62 3 46 3 27 3 13 14 3 28 3c9 0 17 5 22 13C55 8 63 3 72 3c14 0 25 10 25 24 0 19-17 35-47 59z" fill="url(#gHeart)"/>
+                <path d="M20 22c3-8 11-12 18-10" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/>
+            </symbol>
+
+            <symbol id="rose" viewBox="-12 -12 224 224">
+                <g stroke="#e3788b" stroke-opacity=".35" stroke-width="1.5">
+                    <g fill="url(#gPetal)">
+                        <ellipse cx="100" cy="46" rx="46" ry="52"/>
+                        <ellipse cx="100" cy="46" rx="46" ry="52" transform="rotate(60 100 100)"/>
+                        <ellipse cx="100" cy="46" rx="46" ry="52" transform="rotate(120 100 100)"/>
+                        <ellipse cx="100" cy="46" rx="46" ry="52" transform="rotate(180 100 100)"/>
+                        <ellipse cx="100" cy="46" rx="46" ry="52" transform="rotate(240 100 100)"/>
+                        <ellipse cx="100" cy="46" rx="46" ry="52" transform="rotate(300 100 100)"/>
+                    </g>
+                    <g fill="url(#gPetal)">
+                        <ellipse cx="100" cy="60" rx="34" ry="40" transform="rotate(30 100 100)"/>
+                        <ellipse cx="100" cy="60" rx="34" ry="40" transform="rotate(102 100 100)"/>
+                        <ellipse cx="100" cy="60" rx="34" ry="40" transform="rotate(174 100 100)"/>
+                        <ellipse cx="100" cy="60" rx="34" ry="40" transform="rotate(246 100 100)"/>
+                        <ellipse cx="100" cy="60" rx="34" ry="40" transform="rotate(318 100 100)"/>
+                    </g>
+                    <circle cx="100" cy="100" r="30" fill="url(#gCore)"/>
+                </g>
+                <path d="M100 100m-6 0a6 6 0 1 1 12 0a10 10 0 1 1-20 0a15 15 0 1 1 30 0a20 20 0 1 1-40 0"
+                      fill="none" stroke="#e3788b" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>
+            </symbol>
+        </defs>
+    </svg>
+
+    <!-- SECTION 1: INVITATION -->
+    <section class="hero" id="home">
+
+        <div class="hero-overlay"></div>
+
+        <!-- dotted curved lines -->
+        <svg class="dots dots-left" viewBox="0 0 120 700" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M20 0C100 140 -40 280 40 420S100 600 60 700"/>
+        </svg>
+        <svg class="dots dots-right" viewBox="0 0 120 700" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M100 0C20 140 160 280 80 420S20 600 60 700"/>
+        </svg>
+
+        <!-- puffy hearts -->
+        <svg class="deco h1a"><use href="#heart"/></svg>
+        <svg class="deco h2a"><use href="#heart"/></svg>
+        <svg class="deco h3a"><use href="#heart"/></svg>
+        <svg class="deco h4a"><use href="#heart"/></svg>
+        <svg class="deco h5a"><use href="#heart"/></svg>
+        <svg class="deco h6a"><use href="#heart"/></svg>
+        <svg class="deco h7a"><use href="#heart"/></svg>
+        <svg class="deco h8a"><use href="#heart"/></svg>
+
+        <!-- roses -->
+        <svg class="deco rose r1"><use href="#rose"/></svg>
+        <svg class="deco rose r2"><use href="#rose"/></svg>
+        <svg class="deco rose r3"><use href="#rose"/></svg>
+        <svg class="deco rose r4"><use href="#rose"/></svg>
+        <svg class="deco rose r5"><use href="#rose"/></svg>
+        <svg class="deco rose r6"><use href="#rose"/></svg>
+
+        <div class="invitation">
+            <p class="small-text">A SPECIAL DAY FOR US</p>
+
+            <div class="heart">♡</div>
+
+            <h1><small>HAPPY</small>Anniversary</h1>
+
+            <p class="hero-description">
+                Another year, another beautiful chapter of us.
+            </p>
+
+            <p class="cd-label" id="cd-label">COUNTING DOWN TO OUR NEXT ANNIVERSARY</p>
+            <div class="countdown" id="countdown" aria-live="polite">
+                <div><b id="cd-d">--</b><span>days</span></div>
+                <div><b id="cd-h">--</b><span>hours</span></div>
+                <div><b id="cd-m">--</b><span>mins</span></div>
+                <div><b id="cd-s">--</b><span>secs</span></div>
+            </div>
+
+            <a href="#moments" class="open-btn">
+                OPEN OUR STORY ♡
+            </a>
+
+            <p class="date">SINCE DECEMBER 05, 2022 &nbsp;·&nbsp; FOREVER STARTS WITH YOU</p>
+        </div>
+
+    </section>
+
+
+    <!-- SECTION 2: POLAROID MEMORIES -->
+    <section class="moments" id="moments">
+
+        <div class="section-heading reveal">
+            <span>THE BEGINNING OF FOREVER</span>
+            <h2>Our Little Moments</h2>
+            <p>Every picture holds a memory worth keeping.</p>
+        </div>
+        </div>
+
+        <div class="calendar reveal">
+            <div class="calendar-top">
+                <span>♡ OUR SPECIAL DATE ♡</span>
+            </div>
+
+            <h3>December 2022</h3>
+            <p class="calendar-sub">Where our story began</p>
+
+            <!-- December 2022 starts on a Thursday; Dec 05 is a Monday -->
+            <div class="calendar-grid">
+                <span>S</span><span>M</span><span>T</span>
+                <span>W</span><span>T</span><span>F</span><span>S</span>
+
+                <span class="blank"></span><span class="blank"></span><span class="blank"></span><span class="blank"></span>
+                <span>1</span><span>2</span><span>3</span>
+
+                <span>4</span><span class="special-day">5♡</span><span>6</span>
+                <span>7</span><span>8</span><span>9</span><span>10</span>
+
+                <span>11</span><span>12</span><span>13</span>
+                <span>14</span><span>15</span><span>16</span><span>17</span>
+
+                <span>18</span><span>19</span><span>20</span>
+                <span>21</span><span>22</span><span>23</span><span>24</span>
+
+                <span>25</span><span>26</span><span>27</span>
+                <span>28</span><span>29</span><span>30</span><span>31</span>
+            </div>
+
+            <p class="calendar-note">The day our story became special.</p>
+        </div>
+
+    </section>
+
+
+    <!-- SECTION 3: LOVE LETTER -->
+    <section class="letter-section" id="letter">
+
+        <div class="letter-wrapper reveal">
+
+            <span class="letter-subtitle">WORDS FROM MY HEART</span>
+
+            <div class="letter-paper">
+
+                <div class="letter-heart">♡</div>
+
+                <h2>My Dearest,</h2>
+
+                <p>
+                    Happy Anniversary, Babyy!
+                </p>
+
+                <p>
+                    I don't know where to begin because there are
+                    so many things I want to tell you. Thank you for
+                    being part of my life and for giving me memories
+                    that I will always treasure.
+                </p>
+
+                <p>
+                    Through every laugh, every little argument,
+                    every challenge, and every beautiful moment,
+                    I am still grateful that I get to experience
+                    life with you.
+                </p>
+
+                <p>
+                    I may not be perfect, and our journey may not
+                    always be easy, but I promise to keep choosing
+                    you, understanding you, and loving you.
+                </p>
+
+                <p>
+                    Here's to more adventures, more memories,
+                    more laughter, and more years together.
+                </p>
+
+                <p class="letter-end">
+                    I love you, always and forever. ♡
+                </p>
+
+                <div class="signature">
+                    With all my love,<br>
+                    <span>Yours Forever ♡</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SECTION 4: FAVORITE MEMORIES (infinite loop, left → right) -->
+    <section class="memories-section" id="memories">
+
+        <div class="bokeh" id="bokeh" aria-hidden="true"></div>
+
+        <div class="section-heading reveal">
+            <span>OUR LITTLE TIME CAPSULE</span>
+            <h2>Favorite Memories</h2>
+            <p>Five moments, a million reasons to smile.</p>
+        </div>
+
+        <div class="marquee" aria-label="Favorite memories">
+            <div class="marquee-track">
+
+                <div class="marquee-group">
+                    <div class="memory-card">
+                        <img src="images/memory1.jpg" alt="">
+                    </div>
+
+                    <div class="memory-card">
+                        <img src="images/memory2.jpg" alt="">
+                    </div>
+
+                    <div class="memory-card">
+                        <img src="images/memory3.jpg" alt="">
+                    </div>
+
+                    <div class="memory-card">
+                        <img src="images/memory4.jpg" alt="">
+                    </div>
+
+                <!-- identical copy so the loop never has a gap -->
+                <div class="marquee-group" aria-hidden="true">
+                    <div class="memory-card">
+                        <img src="images/memory1.jpg" alt="">
+                    </div>
+
+                    <div class="memory-card">
+                        <img src="images/memory2.jpg" alt="">
+                    </div>
+
+                    <div class="memory-card">
+                        <img src="images/memory3.jpg" alt="">
+                    </div>
+
+                    <div class="memory-card">
+                        <img src="images/memory4.jpg" alt="">
+                    </div>
+
+            </div>
+        </div>
+
+        <div class="ending reveal">
+            <span>♡</span>
+            <h2>To More Years With You</h2>
+            <p>Our story is my favorite love story.</p>
+            <h3>Happy Anniversary, Baby!</h3>
+            <div class="ending-hearts">♡ ♡ ♡</div>
+        </div>
+
+    </section>
+
+
+    <footer>
+        MADE WITH LOVE ♡ JUST FOR YOU
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
